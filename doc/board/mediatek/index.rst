@@ -13,4 +13,5 @@ Mediatek
    mimameid
    vidofnir
    algiz
+   ansuz
    mimir

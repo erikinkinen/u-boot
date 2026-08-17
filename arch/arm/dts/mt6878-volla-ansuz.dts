@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * U-Boot control device tree for Volla Phone Plinius (ansuz).
+ *
+ * Copyright (C) 2026 Erik Inkinen
+ */
+
+/dts-v1/;
+
+#include "mt6878.dtsi"
+
+/ {
+	model = "Volla Phone Plinius";
+	compatible = "volla,ansuz", "mediatek,mt6878";
+
+	aliases {
+		ufs0 = &ufshci;
+	};
+
+	memory@40000000 {
+		device_type = "memory";
+		reg = <0x0 0x40000000 0x2 0x00000000>;
+	};
+};
+
+&usbphy {
+	status = "okay";
+};
+
+&u2port {
+	mediatek,software-role-switch;
+};
+
+&ssusb {
+	dr_mode = "peripheral";
+	maximum-speed = "high-speed";
+	mediatek,force-vbus;
+	status = "okay";
+};
+
+&ufsphy {
+	status = "okay";
+};
+
+&ufshci {
+	status = "okay";
+};

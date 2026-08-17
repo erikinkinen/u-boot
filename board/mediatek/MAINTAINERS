@@ -26,6 +26,16 @@ F:	drivers/reset/reset-mt6789.c
 F:	include/dt-bindings/clock/mediatek,mt6789-clk.h
 F:	include/dt-bindings/reset/mediatek,mt6789-resets.h
 
+MT6878 VOLLA PHONE PLINIUS
+M:	Erik Inkinen <erik.inkinen@erikinkinen.fi>
+S:	Maintained
+F:	arch/arm/dts/mt6878*.dts*
+F:	arch/arm/mach-mediatek/mt6878/
+F:	board/mediatek/mt6878/
+F:	configs/mt6878_ansuz_defconfig
+F:	include/configs/mt6878.h
+F:	doc/board/mediatek/ansuz.rst
+
 MT8189/MT8371/MT8391 EVK
 M:	Macpaul Lin <macpaul.lin@mediatek.com>
 S:	Maintained

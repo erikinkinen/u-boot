@@ -1160,6 +1160,7 @@ dtb-$(CONFIG_TARGET_MT6768) += mt6768-volla-mimameid.dtb
 dtb-$(CONFIG_TARGET_MT6789) += mt6789-volla-vidofnir.dtb \
 	mt6789-volla-mimir.dtb
 dtb-$(CONFIG_TARGET_MT6877) += mt6877-volla-algiz.dtb
+dtb-$(CONFIG_TARGET_MT6878) += mt6878-volla-ansuz.dtb
 
 include $(srctree)/scripts/Makefile.dts
 
