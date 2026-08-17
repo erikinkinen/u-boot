@@ -1,0 +1,81 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+#include <dt-bindings/phy/phy.h>
+
+/ {
+	compatible = "mediatek,mt6878";
+	#address-cells = <2>;
+	#size-cells = <2>;
+
+	clk26m: clock-26m {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <26000000>;
+	};
+
+	firmware {
+		psci {
+			compatible = "arm,psci-1.0";
+			method = "smc";
+		};
+	};
+
+	/* Firmware-owned clocks and the PHY compatible need native replacement. */
+	ufsphy: ufs-phy@112a0000 {
+		compatible = "mediatek,mt8183-ufsphy";
+		reg = <0x0 0x112a0000 0x0 0x10000>;
+		clocks = <&clk26m>, <&clk26m>;
+		clock-names = "unipro", "mp";
+		#phy-cells = <0>;
+		status = "disabled";
+	};
+
+	ufshci: ufshci@112b0000 {
+		compatible = "mediatek,mt6878-ufshci";
+		reg = <0x0 0x112b0000 0x0 0x2300>;
+		phys = <&ufsphy>;
+		clocks = <&clk26m>, <&clk26m>, <&clk26m>, <&clk26m>,
+			 <&clk26m>, <&clk26m>, <&clk26m>, <&clk26m>,
+			 <&clk26m>, <&clk26m>, <&clk26m>, <&clk26m>,
+			 <&clk26m>;
+		clock-names = "ufs_sel", "ufs_fde", "ufs_mbist",
+			      "unipro_tx_sym", "unipro_rx_sym0",
+			      "unipro_rx_sym1", "unipro_sys",
+			      "unipro_phy_sap", "phy_top_ahb_s_bus",
+			      "ufshci_ufs", "ufshci_aes", "ufshci_ufs_ahb",
+			      "ufshci_aes_axi";
+		status = "disabled";
+	};
+
+	/* Firmware supplies the USB clocks and power; native gates are pending. */
+	usbphy: t-phy@11f40000 {
+		compatible = "mediatek,mt6785-tphy",
+			     "mediatek,generic-tphy-v2";
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges = <0x0 0x0 0x11f40000 0x1000>;
+		status = "disabled";
+
+		u2port: usb-phy@0 {
+			reg = <0x0 0x700>;
+			clocks = <&clk26m>;
+			clock-names = "ref";
+			#phy-cells = <1>;
+		};
+	};
+
+	ssusb: usb@11201000 {
+		compatible = "mediatek,mtu3";
+		reg = <0x0 0x11201000 0x0 0x2e00>,
+		      <0x0 0x11203e00 0x0 0x100>;
+		reg-names = "mac", "ippc";
+		phys = <&u2port PHY_TYPE_USB2>;
+		clocks = <&clk26m>, <&clk26m>, <&clk26m>;
+		clock-names = "sys_ck", "host_ck", "frmcnt_ck";
+		status = "disabled";
+	};
+
+	watchdog: watchdog@1c00a000 {
+		compatible = "mediatek,mt6878-wdt", "mediatek,mt6589-wdt";
+		reg = <0x0 0x1c00a000 0x0 0x100>;
+	};
+};
