@@ -185,6 +185,15 @@ config TARGET_MT8518
 
 endchoice
 
+config MT6763_LK_HANDOFF
+	bool "Quiesce inherited MT6763 LK resources before OS handoff"
+	depends on TARGET_MT6763
+	help
+	  Stop the TOPRGU and SPM PCM watchdogs and quiesce the overlay and
+	  RDMA engines left running by stock LK before entering an OS.
+	  Enable only for firmware handoffs with this initialization contract;
+	  selecting the MT6763 SoC alone does not enable these operations.
+
 if ARM64
 
 config LNX_KRNL_IMG_TEXT_OFFSET_BASE
