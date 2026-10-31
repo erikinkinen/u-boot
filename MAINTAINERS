@@ -1933,6 +1933,7 @@ F:	doc/usage/cmd/xxd.rst
 VOLLA MOBILE PLATFORMS
 M:	Erik Inkinen <erik.inkinen@erikinkinen.fi>
 S:	Maintained
+F:	arch/arm/dts/mt6763.dtsi
 F:	arch/arm/mach-mediatek/mt6763/Makefile
 F:	arch/arm/mach-mediatek/mt6763/init.c
 F:	arch/arm/mach-mediatek/mt6763/lk-handoff.c
