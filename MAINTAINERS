@@ -1933,9 +1933,15 @@ F:	doc/usage/cmd/xxd.rst
 VOLLA MOBILE PLATFORMS
 M:	Erik Inkinen <erik.inkinen@erikinkinen.fi>
 S:	Maintained
+F:	arch/arm/mach-mediatek/mt6877/Makefile
+F:	arch/arm/mach-mediatek/mt6877/firmware.c
+F:	arch/arm/mach-mediatek/mt6877/firmware.h
+F:	arch/arm/mach-mediatek/mt6877/init.c
+F:	arch/arm/mach-mediatek/mt6877/lowlevel_init.S
 F:	arch/arm/mach-mediatek/mt6878/Makefile
 F:	arch/arm/mach-mediatek/mt6878/init.c
 F:	drivers/usb/musb-new/mediatek.c
+F:	include/configs/mt6877.h
 F:	include/configs/mt6878.h
 THE REST
 M:	Tom Rini <trini@konsulko.com>
