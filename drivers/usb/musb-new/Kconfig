@@ -22,6 +22,17 @@ config USB_MUSB_GADGET
 	  Enables the MUSB USB dual-role controller in gadget mode.
 
 if USB_MUSB_HOST || USB_MUSB_GADGET
+config USB_MUSB_MEDIATEK
+	bool "MediaTek mobile MUSB gadget controller"
+	depends on ARCH_MEDIATEK && DM_USB_GADGET && USB_MUSB_GADGET
+	depends on !USB_MUSB_HOST
+	select PHY
+	select USB_MUSB_PIO_ONLY
+	help
+	  Gadget-only support for MT6763, MT6768 and MT6789 MUSB controllers using
+	  a generic PHY. Clocks and power supplies must already be enabled by
+	  firmware.
+
 config USB_MUSB_SC5XX
 	bool "Analog Devices MUSB support"
 	depends on (SC57X || SC58X)

@@ -1930,6 +1930,10 @@ S:	Maintained
 F:	cmd/xxd.c
 F:	doc/usage/cmd/xxd.rst
 
+VOLLA MOBILE PLATFORMS
+M:	Erik Inkinen <erik.inkinen@erikinkinen.fi>
+S:	Maintained
+F:	drivers/usb/musb-new/mediatek.c
 THE REST
 M:	Tom Rini <trini@konsulko.com>
 L:	u-boot@lists.u-boot-project.org
