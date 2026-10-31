@@ -71,6 +71,16 @@ S:	Maintained
 F:	configs/mt8195.config
 F:	configs/mt8395_genio_1200_evk_defconfig
 
+MT6877 VOLLA PHONE QUINTUS
+M:	Erik Inkinen <erik.inkinen@erikinkinen.fi>
+S:	Maintained
+F:	arch/arm/dts/mt6877*.dts*
+F:	arch/arm/mach-mediatek/mt6877/
+F:	board/mediatek/mt6877/
+F:	configs/mt6877_algiz_defconfig
+F:	include/configs/mt6877.h
+F:	doc/board/mediatek/algiz.rst
+
 VOLLA PHONE 22
 M:	Erik Inkinen <erik.inkinen@erikinkinen.fi>
 S:	Maintained

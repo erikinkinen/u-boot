@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/dts-v1/;
+#include "mt6877.dtsi"
+
+/ {
+	model = "Volla Phone Quintus U-Boot";
+	compatible = "volla,algiz", "mediatek,mt6877";
+
+	/* LK supplies runtime memory banks and fixed reservations in x0. */
+};
+
+&usbphy {
+	status = "okay";
+};
+
+&u2port {
+	mediatek,eye-vrt = <6>;
+	mediatek,eye-term = <6>;
+	mediatek,discth = <7>;
+};
+
+&ssusb {
+	dr_mode = "peripheral";
+	maximum-speed = "high-speed";
+	mediatek,force-vbus;
+	status = "okay";
+};
+
+&ufs {
+	status = "okay";
+};

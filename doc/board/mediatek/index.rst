@@ -12,4 +12,5 @@ Mediatek
    yggdrasilx
    mimameid
    vidofnir
+   algiz
    mimir
