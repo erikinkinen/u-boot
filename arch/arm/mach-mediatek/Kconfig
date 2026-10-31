@@ -38,6 +38,14 @@ config TARGET_MT7629
 	  including DDR3, crypto engine, 3x3 11n/ac Wi-Fi, Gigabit Ethernet,
 	  switch, USB3.0, PCIe, UART, SPI, I2C and PWM.
 
+config TARGET_MT6763
+	bool "MediaTek MT6763 SoC (stock LK chainload)"
+	select ARM64
+	select LINUX_KERNEL_IMAGE_HEADER
+	help
+	  Minimal MT6763 support entered as an Android kernel payload by stock
+	  LK. Firmware must initialize DRAM, clocks and power before entry.
+
 config TARGET_MT6877
 	bool "MediaTek MT6877 SoC (stock LK chainload)"
 	select ARM64
@@ -180,6 +188,7 @@ endchoice
 if ARM64
 
 config LNX_KRNL_IMG_TEXT_OFFSET_BASE
+	default 0x40000000 if TARGET_MT6763
 	default 0x40000000 if TARGET_MT6877
 
 config MTK_MEM_MAP_DDR_BASE_PHY
@@ -190,6 +199,7 @@ config MTK_MEM_MAP_DDR_BASE_PHY
 
 config MTK_MEM_MAP_DDR_SIZE
 	hex "DDR .size in mem_map"
+	default 0x100000000 if TARGET_MT6763
 	default 0x3e605000 if TARGET_MT6877
 	default 0x200000000 if TARGET_MT6878
 	default 0x200000000 if TARGET_MT7987 || TARGET_MT7988 || TARGET_MT8188 || TARGET_MT8195
@@ -203,6 +213,7 @@ config MTK_MEM_MAP_DDR_SIZE
 
 config MTK_MEM_MAP_MMIO_SIZE
 	hex "MMIO .size in mem_map"
+	default 0x40000000 if TARGET_MT6763
 	default 0x40000000 if TARGET_MT6877
 	default 0x40000000 if TARGET_MT6878
 	default 0x40000000 if TARGET_MT7622 || TARGET_MT7981 || TARGET_MT7986 || TARGET_MT7987 || TARGET_MT7988 || TARGET_MT8512
@@ -214,6 +225,7 @@ endif
 
 config SYS_BOARD
 	string "Board name"
+	default "mt6763" if TARGET_MT6763
 	default "mt6877" if TARGET_MT6877
 	default "mt6878" if TARGET_MT6878
 	default "mt7622" if TARGET_MT7622
@@ -234,6 +246,7 @@ config SYS_BOARD
 	  be used.
 
 config SYS_CONFIG_NAME
+	default "mt6763" if TARGET_MT6763
 	default "mt6877" if TARGET_MT6877
 	default "mt6878" if TARGET_MT6878
 	default "mt7623" if TARGET_MT7623
