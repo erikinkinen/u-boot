@@ -105,6 +105,7 @@
 
 /* PATCH_BIT2 */
 #define MSDC_PB2_CRCSTSENSEL		GENMASK(31, 29)
+#define MSDC_PB2_POP_EN_CNT		GENMASK(23, 20)
 #define MSDC_PB2_CFGCRCSTS		BIT(28)
 #define MSDC_PB2_RESPSTSENSEL		GENMASK(18, 16)
 #define MSDC_PB2_CFGRESP		BIT(15)
@@ -310,6 +311,8 @@ struct msdc_compatible {
 	bool default_pad_dly;
 	bool use_internal_cd;
 	bool use_dma_mode;
+	u8 pop_en_cnt;
+	u8 latch_en_sense;
 };
 
 struct msdc_delay_phase {
@@ -1606,6 +1609,11 @@ static void msdc_init_hw(struct msdc_host *host)
 			     SDC_FIFO_CFG_WRVALIDSEL);
 		clrbits_le32(&host->base->sdc_fifo_cfg,
 			     SDC_FIFO_CFG_RDVALIDSEL);
+		if (host->dev_comp->pop_en_cnt)
+			clrsetbits_le32(&host->base->patch_bit2,
+					MSDC_PB2_POP_EN_CNT,
+					FIELD_PREP(MSDC_PB2_POP_EN_CNT,
+						   host->dev_comp->pop_en_cnt));
 	}
 
 	if (host->dev_comp->busy_check)
@@ -1625,12 +1633,14 @@ static void msdc_init_hw(struct msdc_host *host)
 				setbits_le32(&host->base->sdc_adv_cfg0,
 					     SDC_RX_ENHANCE_EN);
 		} else {
+			u8 sense = host->dev_comp->latch_en_sense ?: 2;
+
 			clrsetbits_le32(&host->base->patch_bit2,
 					MSDC_PB2_RESPSTSENSEL,
-					FIELD_PREP(MSDC_PB2_RESPSTSENSEL, 2));
+					FIELD_PREP(MSDC_PB2_RESPSTSENSEL, sense));
 			clrsetbits_le32(&host->base->patch_bit2,
 					MSDC_PB2_CRCSTSENSEL,
-					FIELD_PREP(MSDC_PB2_CRCSTSENSEL, 2));
+					FIELD_PREP(MSDC_PB2_CRCSTSENSEL, sense));
 		}
 
 		/* use async fifo to avoid tune internal delay */
@@ -1968,6 +1978,18 @@ static const struct msdc_compatible mt8516_compat = {
 	.stop_clk_fix = true,
 };
 
+static const struct msdc_compatible mt6763_compat = {
+	.clk_div_bits = 12,
+	.pad_tune0 = true,
+	.async_fifo = true,
+	.async_fifo_crcsts = true,
+	.data_tune = true,
+	.busy_check = true,
+	.stop_clk_fix = true,
+	.pop_en_cnt = 8,
+	.latch_en_sense = 1,
+};
+
 static const struct msdc_compatible mt8183_compat = {
 	.clk_div_bits = 12,
 	.pad_tune0 = true,
@@ -1992,6 +2014,7 @@ static const struct msdc_compatible mt8189_compat = {
 };
 
 static const struct udevice_id msdc_ids[] = {
+	{ .compatible = "mediatek,mt6763-mmc", .data = (ulong)&mt6763_compat },
 	{ .compatible = "mediatek,mt7620-mmc", .data = (ulong)&mt7620_compat },
 	{ .compatible = "mediatek,mt7621-mmc", .data = (ulong)&mt7621_compat },
 	{ .compatible = "mediatek,mt7622-mmc", .data = (ulong)&mt7622_compat },
