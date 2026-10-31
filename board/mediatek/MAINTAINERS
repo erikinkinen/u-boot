@@ -1,3 +1,15 @@
+MT6763 VOLLA PHONE
+M:	Erik Inkinen <erik.inkinen@erikinkinen.fi>
+S:	Maintained
+F:	arch/arm/dts/mt6763*.dts*
+F:	arch/arm/mach-mediatek/mt6763/
+F:	board/mediatek/mt6763/
+F:	configs/mt6763_yggdrasil_defconfig
+F:	doc/board/mediatek/yggdrasil.rst
+F:	include/configs/mt6763.h
+F:	drivers/clk/mediatek/clk-mt6763.c
+F:	include/dt-bindings/clock/mediatek,mt6763-clk.h
+
 MT8189/MT8371/MT8391 EVK
 M:	Macpaul Lin <macpaul.lin@mediatek.com>
 S:	Maintained
