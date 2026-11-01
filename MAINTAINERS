@@ -1936,6 +1936,8 @@ S:	Maintained
 F:	arch/arm/mach-mediatek/mt6763/Makefile
 F:	arch/arm/mach-mediatek/mt6763/init.c
 F:	arch/arm/mach-mediatek/mt6763/lk-handoff.c
+F:	arch/arm/mach-mediatek/mt6768/Makefile
+F:	arch/arm/mach-mediatek/mt6768/init.c
 F:	arch/arm/mach-mediatek/mt6877/Makefile
 F:	arch/arm/mach-mediatek/mt6877/firmware.c
 F:	arch/arm/mach-mediatek/mt6877/firmware.h
@@ -1945,6 +1947,7 @@ F:	arch/arm/mach-mediatek/mt6878/Makefile
 F:	arch/arm/mach-mediatek/mt6878/init.c
 F:	drivers/usb/musb-new/mediatek.c
 F:	include/configs/mt6763.h
+F:	include/configs/mt6768.h
 F:	include/configs/mt6877.h
 F:	include/configs/mt6878.h
 THE REST
