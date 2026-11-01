@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+#include <dt-bindings/phy/phy.h>
+#include <dt-bindings/clock/mediatek,mt6768-clk.h>
+
+/ {
+	compatible = "mediatek,mt6768";
+	#address-cells = <2>;
+	#size-cells = <2>;
+
+	topckgen: clock-controller@10000000 {
+		compatible = "mediatek,mt6768-topckgen";
+		reg = <0 0x10000000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	infracfg: clock-controller@10001000 {
+		compatible = "mediatek,mt6768-infracfg_ao";
+		reg = <0 0x10001000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	apmixed: clock-controller@1000c000 {
+		compatible = "mediatek,mt6768-apmixedsys";
+		reg = <0 0x1000c000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	mmc0: mmc@11230000 {
+		compatible = "mediatek,mt6768-mmc";
+		reg = <0 0x11230000 0 0x10000>, <0 0x11cd0000 0 0x1000>;
+		clocks = <&topckgen CLK_TOP_MSDC50_0>,
+			 <&infracfg CLK_INFRA_MSDC0>,
+			 <&infracfg CLK_INFRA_MSDC0_SRC>;
+		clock-names = "source", "hclk", "source_cg";
+		status = "disabled";
+	};
+
+	clk26m: clock-26m {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <26000000>;
+	};
+
+	firmware {
+		psci {
+			compatible = "arm,psci-1.0";
+			method = "smc";
+		};
+	};
+
+	/* LK supplies the clocks and power required by the USB controller. */
+	usbphy: t-phy@11cc0000 {
+		compatible = "mediatek,generic-tphy-v1";
+		reg = <0 0x11cc0000 0 0x800>;
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+		status = "disabled";
+
+		usb2port: usb-phy@11cc0800 {
+			reg = <0 0x11cc0800 0 0x100>;
+			clocks = <&clk26m>;
+			clock-names = "ref";
+			#phy-cells = <1>;
+		};
+	};
+
+	usb: usb@11200000 {
+		compatible = "mediatek,mt6768-musb";
+		reg = <0 0x11200000 0 0x1000>;
+		phys = <&usb2port PHY_TYPE_USB2>;
+		phy-names = "usb";
+		status = "disabled";
+	};
+
+	watchdog@10007000 {
+		compatible = "mediatek,mt6589-wdt";
+		reg = <0 0x10007000 0 0x100>;
+	};
+};
