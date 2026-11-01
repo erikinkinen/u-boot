@@ -1,0 +1,157 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/dts-v1/;
+#include "mt6768.dtsi"
+
+/ {
+	model = "Volla Phone 22";
+	compatible = "volla,mimameid", "mediatek,mt6769z", "mediatek,mt6768";
+
+	aliases {
+		mmc0 = &mmc0;
+	};
+
+	/* Four GiB, with firmware allocations preserved below. */
+	memory@40000000 {
+		device_type = "memory";
+		reg = <0 0x40000000 1 0>;
+	};
+
+	reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		modem-cache@78000000 {
+			reg = <0 0x78000000 0 0x1600000>;
+			no-map;
+		};
+
+		modem-shared@6c000000 {
+			reg = <0 0x6c000000 0 0x900000>;
+			no-map;
+		};
+
+		modem-fw@a2000000 {
+			reg = <0 0xa2000000 0 0x10000000>;
+			no-map;
+		};
+
+		modem-tags@9fff0000 {
+			reg = <0 0x9fff0000 0 0x10000>;
+			no-map;
+		};
+
+		scp@90900000 {
+			reg = <0 0x90900000 0 0xf600000>;
+			no-map;
+		};
+
+		spm@77ff0000 {
+			reg = <0 0x77ff0000 0 0x10000>;
+			no-map;
+		};
+
+		framebuffer@7cfb0000 {
+			reg = <0 0x7cfb0000 0 0x2250000>;
+			no-map;
+		};
+
+		minirdump@4d0f0000 {
+			reg = <0 0x4d0f0000 0 0x10000>;
+			no-map;
+		};
+
+		ramoops@4d010000 {
+			reg = <0 0x4d010000 0 0xe0000>;
+			no-map;
+		};
+
+		debug-kinfo@4d000000 {
+			reg = <0 0x4d000000 0 0x10000>;
+			no-map;
+		};
+
+		tee-shared@7f200000 {
+			reg = <0 0x7f200000 0 0x200000>;
+			no-map;
+		};
+
+		tee-log@bfc00000 {
+			reg = <0 0xbfc00000 0 0x20000>;
+			no-map;
+		};
+
+		tee@70000000 {
+			reg = <0 0x70000000 0 0x3c00000>;
+			no-map;
+		};
+
+		sspm@7f700000 {
+			reg = <0 0x7f700000 0 0xc0000>;
+			no-map;
+		};
+
+		tee-secmem@7f400000 {
+			reg = <0 0x7f400000 0 0x200000>;
+			no-map;
+		};
+
+		atf-log@bfe00000 {
+			reg = <0 0xbfe00000 0 0x40000>;
+			no-map;
+		};
+
+		atf-ramdump@bff80000 {
+			reg = <0 0xbff80000 0 0x80000>;
+			no-map;
+		};
+
+		atf@4ce00000 {
+			reg = <0 0x4ce00000 0 0x60000>;
+			no-map;
+		};
+
+		log-store@7f7c0000 {
+			reg = <0 0x7f7c0000 0 0x40000>;
+			no-map;
+		};
+
+		gz-log@7f600000 {
+			reg = <0 0x7f600000 0 0x41000>;
+			no-map;
+		};
+
+		gz@7f800000 {
+			reg = <0 0x7f800000 0 0x800000>;
+			no-map;
+		};
+
+		dram-training@13ffff000 {
+			reg = <0x1 0x3ffff000 0 0x1000>;
+			no-map;
+		};
+
+	};
+};
+
+&mmc0 {
+	status = "okay";
+	bus-width = <8>;
+	non-removable;
+	max-frequency = <13000000>;
+	/* Use the crystal paths without changing firmware-programmed PLLs. */
+	assigned-clocks = <&topckgen CLK_TOP_MSDC50_0_SEL>,
+			  <&topckgen CLK_TOP_MSDC50_0_HCLK_SEL>;
+	assigned-clock-parents = <&topckgen CLK_TOP_CLK26M>,
+				 <&topckgen CLK_TOP_CLK26M>;
+};
+
+&usb {
+	dr_mode = "peripheral";
+	maximum-speed = "high-speed";
+	status = "okay";
+};
+
+&usbphy {
+	status = "okay";
+};

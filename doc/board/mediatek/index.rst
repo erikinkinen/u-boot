@@ -10,3 +10,4 @@ Mediatek
    mt8188-genio-evk
    yggdrasil
    yggdrasilx
+   mimameid

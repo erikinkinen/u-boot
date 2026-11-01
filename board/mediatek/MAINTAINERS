@@ -57,6 +57,18 @@ S:	Maintained
 F:	configs/mt8195.config
 F:	configs/mt8395_genio_1200_evk_defconfig
 
+VOLLA PHONE 22
+M:	Erik Inkinen <erik.inkinen@erikinkinen.fi>
+S:	Maintained
+F:	arch/arm/dts/mt6768*.dts*
+F:	arch/arm/mach-mediatek/mt6768/
+F:	board/mediatek/mt6768/
+F:	configs/mt6768_mimameid_defconfig
+F:	doc/board/mediatek/mimameid.rst
+F:	include/configs/mt6768.h
+F:	drivers/clk/mediatek/clk-mt6768.c
+F:	include/dt-bindings/clock/mediatek,mt6768-clk.h
+
 MEDIATEK MOBILE MUSB GADGET
 M:	Erik Inkinen <erik.inkinen@erikinkinen.fi>
 S:	Maintained

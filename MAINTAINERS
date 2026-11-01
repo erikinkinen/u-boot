@@ -1936,6 +1936,7 @@ S:	Maintained
 F:	arch/arm/dts/mt6763-volla-yggdrasil.dts
 F:	arch/arm/dts/mt6763-volla-yggdrasilx.dts
 F:	arch/arm/dts/mt6763.dtsi
+F:	arch/arm/dts/mt6768-volla-mimameid.dts
 F:	arch/arm/dts/mt6768.dtsi
 F:	arch/arm/dts/mt6789.dtsi
 F:	arch/arm/dts/mt6877.dtsi
@@ -1964,8 +1965,13 @@ F:	arch/arm/mach-mediatek/mt6878/lk-display.c
 F:	board/mediatek/mt6763/Makefile
 F:	board/mediatek/mt6763/mt6763.c
 F:	board/mediatek/mt6763/mt6763.env
+F:	board/mediatek/mt6768/Makefile
+F:	board/mediatek/mt6768/mt6768.c
+F:	board/mediatek/mt6768/mt6768.env
 F:	configs/mt6763_yggdrasil_defconfig
 F:	configs/mt6763_yggdrasilx_defconfig
+F:	configs/mt6768_mimameid_defconfig
+F:	doc/board/mediatek/mimameid.rst
 F:	doc/board/mediatek/yggdrasil.rst
 F:	doc/board/mediatek/yggdrasilx.rst
 F:	drivers/clk/mediatek/clk-mt6763.c
