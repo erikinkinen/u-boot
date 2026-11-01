@@ -1990,6 +1990,16 @@ static const struct msdc_compatible mt6763_compat = {
 	.latch_en_sense = 1,
 };
 
+static const struct msdc_compatible mt6768_compat = {
+	.clk_div_bits = 12,
+	.pad_tune0 = true,
+	.async_fifo = true,
+	.data_tune = true,
+	.busy_check = true,
+	.stop_clk_fix = true,
+	.enhance_rx = true,
+};
+
 static const struct msdc_compatible mt8183_compat = {
 	.clk_div_bits = 12,
 	.pad_tune0 = true,
@@ -2015,6 +2025,7 @@ static const struct msdc_compatible mt8189_compat = {
 
 static const struct udevice_id msdc_ids[] = {
 	{ .compatible = "mediatek,mt6763-mmc", .data = (ulong)&mt6763_compat },
+	{ .compatible = "mediatek,mt6768-mmc", .data = (ulong)&mt6768_compat },
 	{ .compatible = "mediatek,mt7620-mmc", .data = (ulong)&mt7620_compat },
 	{ .compatible = "mediatek,mt7621-mmc", .data = (ulong)&mt7621_compat },
 	{ .compatible = "mediatek,mt7622-mmc", .data = (ulong)&mt7622_compat },
