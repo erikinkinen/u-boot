@@ -54,6 +54,9 @@ static int mtk_wdt_stop(struct udevice *dev)
 
 	clrsetbits_le32(priv->base + MTK_WDT_MODE, WDT_MODE_EN, WDT_MODE_KEY);
 
+	if (readl(priv->base + MTK_WDT_MODE) & WDT_MODE_EN)
+		return -EIO;
+
 	return 0;
 }
 
