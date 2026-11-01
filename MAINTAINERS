@@ -1934,6 +1934,7 @@ VOLLA MOBILE PLATFORMS
 M:	Erik Inkinen <erik.inkinen@erikinkinen.fi>
 S:	Maintained
 F:	arch/arm/dts/mt6763-volla-yggdrasil.dts
+F:	arch/arm/dts/mt6763-volla-yggdrasilx.dts
 F:	arch/arm/dts/mt6763.dtsi
 F:	arch/arm/dts/mt6768.dtsi
 F:	arch/arm/dts/mt6789.dtsi
@@ -1964,7 +1965,9 @@ F:	board/mediatek/mt6763/Makefile
 F:	board/mediatek/mt6763/mt6763.c
 F:	board/mediatek/mt6763/mt6763.env
 F:	configs/mt6763_yggdrasil_defconfig
+F:	configs/mt6763_yggdrasilx_defconfig
 F:	doc/board/mediatek/yggdrasil.rst
+F:	doc/board/mediatek/yggdrasilx.rst
 F:	drivers/clk/mediatek/clk-mt6763.c
 F:	drivers/clk/mediatek/clk-mt6768.c
 F:	drivers/clk/mediatek/clk-mt6789.c

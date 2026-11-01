@@ -1154,7 +1154,8 @@ dtb-$(CONFIG_TARGET_CORSTONE1000) += corstone1000-mps3.dtb \
 
 dtb-$(CONFIG_TARGET_COREPRIMEVELTE) += pxa1908-samsung-coreprimevelte.dtb
 
-dtb-$(CONFIG_TARGET_MT6763) += mt6763-volla-yggdrasil.dtb
+dtb-$(CONFIG_TARGET_MT6763) += mt6763-volla-yggdrasil.dtb \
+	mt6763-volla-yggdrasilx.dtb
 
 include $(srctree)/scripts/Makefile.dts
 

@@ -9,3 +9,4 @@ Mediatek
    mt7621
    mt8188-genio-evk
    yggdrasil
+   yggdrasilx

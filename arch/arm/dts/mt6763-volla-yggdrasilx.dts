@@ -1,0 +1,109 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/dts-v1/;
+#include "mt6763.dtsi"
+
+/ {
+	model = "Volla Phone X U-Boot";
+	compatible = "volla,yggdrasilx", "mediatek,mt6763";
+
+	aliases {
+		mmc0 = &mmc0;
+	};
+
+	/* Four GiB, as reported by the Android 10 LK handoff. */
+	memory@40000000 {
+		device_type = "memory";
+		reg = <0 0x40000000 1 0>;
+	};
+
+	/* Fixed mblocks from the X's live A10 handoff, not the A9 board map. */
+	reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		firmware-logs@54400000 {
+			reg = <0 0x54400000 0 0x100000>;
+			no-map;
+		};
+
+		atf@54600000 {
+			reg = <0 0x54600000 0 0x40000>;
+			no-map;
+		};
+
+		tee@70000000 {
+			reg = <0 0x70000000 0 0x3c00000>;
+			no-map;
+		};
+
+		spm@77ff0000 {
+			reg = <0 0x77ff0000 0 0x10000>;
+			no-map;
+		};
+
+		framebuffer@7ef90000 {
+			reg = <0 0x7ef90000 0 0xf60000>;
+			no-map;
+		};
+
+		spm@7fef0000 {
+			reg = <0 0x7fef0000 0 0x10000>;
+			no-map;
+		};
+
+		sspm@7ff00000 {
+			reg = <0 0x7ff00000 0 0xc0000>;
+			no-map;
+		};
+
+		log-store@7ffc0000 {
+			reg = <0 0x7ffc0000 0 0x40000>;
+			no-map;
+		};
+
+		modem@8c000000 {
+			reg = <0 0x8c000000 0 0x1600000>;
+			no-map;
+		};
+
+		modem-shared@8e000000 {
+			reg = <0 0x8e000000 0 0x140000>;
+			no-map;
+		};
+
+		modem-tags@9fff0000 {
+			reg = <0 0x9fff0000 0 0x10000>;
+			no-map;
+		};
+
+		modem-fw@ae000000 {
+			reg = <0 0xae000000 0 0x10000000>;
+			no-map;
+		};
+
+		atf-log@bffc0000 {
+			reg = <0 0xbffc0000 0 0x40000>;
+			no-map;
+		};
+	};
+};
+
+&mmc0 {
+	bus-width = <8>;
+	non-removable;
+	max-frequency = <13000000>;
+	/* Retain the firmware-selected mux and enabled PMIC rails. */
+	status = "okay";
+};
+
+&usb {
+	dr_mode = "peripheral";
+	maximum-speed = "high-speed";
+	/* Firmware supplies the USB clocks and power. */
+	status = "okay";
+};
+
+&usbphy {
+	status = "okay";
+};
