@@ -1938,6 +1938,7 @@ F:	arch/arm/mach-mediatek/mt6763/init.c
 F:	arch/arm/mach-mediatek/mt6763/lk-handoff.c
 F:	arch/arm/mach-mediatek/mt6768/Makefile
 F:	arch/arm/mach-mediatek/mt6768/init.c
+F:	arch/arm/mach-mediatek/mt6768/lk-handoff.c
 F:	arch/arm/mach-mediatek/mt6877/Makefile
 F:	arch/arm/mach-mediatek/mt6877/firmware.c
 F:	arch/arm/mach-mediatek/mt6877/firmware.h

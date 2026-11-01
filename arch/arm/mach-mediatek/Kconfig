@@ -202,6 +202,14 @@ config MT6763_LK_HANDOFF
 	  Enable only for firmware handoffs with this initialization contract;
 	  selecting the MT6763 SoC alone does not enable these operations.
 
+config MT6768_LK_HANDOFF
+	bool "Quiesce inherited MT6768 LK resources before OS handoff"
+	depends on TARGET_MT6768
+	help
+	  Stop registered watchdogs and quiesce the overlay and RDMA engines
+	  left running by stock LK before entering an OS. Enable only for
+	  boards with this firmware initialization contract.
+
 if ARM64
 
 config LNX_KRNL_IMG_TEXT_OFFSET_BASE
