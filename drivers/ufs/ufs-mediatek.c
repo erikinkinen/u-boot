@@ -24,6 +24,34 @@
 #include "ufs-mediatek.h"
 #include "ufs-mediatek-sip.h"
 
+#define UFS_MTK_NEEDS_HOST_RESET BIT(0)
+
+static int ufs_mtk_host_reset(struct ufs_hba *hba)
+{
+	struct ufs_mtk_host *host = dev_get_priv(hba->dev);
+	struct reset_ctl *resets[] = {
+		host->hci_reset, host->crypto_reset, host->unipro_reset,
+	};
+	int i, ret;
+
+	for (i = 0; i < ARRAY_SIZE(resets); i++) {
+		if (!resets[i])
+			return -ENODEV;
+	}
+	for (i = 0; i < ARRAY_SIZE(resets); i++) {
+		ret = reset_assert(resets[i]);
+		if (ret)
+			return ret;
+	}
+	udelay(100);
+	for (i = ARRAY_SIZE(resets) - 1; i >= 0; i--) {
+		ret = reset_deassert(resets[i]);
+		if (ret)
+			return ret;
+	}
+	return 0;
+}
+
 static void ufs_mtk_advertise_quirks(struct ufs_hba *hba)
 {
 	hba->quirks |= UFSHCI_QUIRK_SKIP_MANUAL_WB_FLUSH_CTRL |
@@ -35,8 +63,14 @@ static int ufs_mtk_hce_enable_notify(struct ufs_hba *hba,
 				     enum ufs_notify_change_status status)
 {
 	struct ufs_mtk_host *host = dev_get_priv(hba->dev);
+	int ret;
 
 	if (status == PRE_CHANGE) {
+		if (dev_get_driver_data(hba->dev) & UFS_MTK_NEEDS_HOST_RESET) {
+			ret = ufs_mtk_host_reset(hba);
+			if (ret)
+				return ret;
+		}
 		if (host->caps & UFS_MTK_CAP_DISABLE_AH8) {
 			ufshcd_writel(hba, 0,
 				      REG_AUTO_HIBERNATE_IDLE_TIMER);
@@ -396,6 +430,7 @@ static int ufs_mtk_probe(struct udevice *dev)
 }
 
 static const struct udevice_id ufs_mtk_ids[] = {
+	{ .compatible = "mediatek,mt6789-ufshci", .data = UFS_MTK_NEEDS_HOST_RESET },
 	{ .compatible = "mediatek,mt6878-ufshci" },
 	{ .compatible = "mediatek,mt8183-ufshci" },
 	{ .compatible = "mediatek,mt8195-ufshci" },
