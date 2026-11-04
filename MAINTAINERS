@@ -1951,6 +1951,7 @@ F:	arch/arm/mach-mediatek/mt6877/init.c
 F:	arch/arm/mach-mediatek/mt6877/lk-handoff.c
 F:	arch/arm/mach-mediatek/mt6877/lowlevel_init.S
 F:	arch/arm/mach-mediatek/mt6878/Makefile
+F:	arch/arm/mach-mediatek/mt6878/bl33-handoff.c
 F:	arch/arm/mach-mediatek/mt6878/init.c
 F:	drivers/usb/musb-new/mediatek.c
 F:	include/configs/mt6763.h
