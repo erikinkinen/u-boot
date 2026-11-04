@@ -203,6 +203,14 @@ config TARGET_MT8518
 
 endchoice
 
+config MT6877_LK_HANDOFF
+	bool "Quiesce peripherals inherited from MT6877 LK"
+	depends on TARGET_MT6877 && WDT
+	help
+	  Stop registered watchdogs before handing control to an operating
+	  system. Refuse OS entry if a watchdog cannot be stopped. Select this
+	  only for payloads entered through the retained LK firmware.
+
 config MT6763_LK_HANDOFF
 	bool "Quiesce inherited MT6763 LK resources before OS handoff"
 	depends on TARGET_MT6763
