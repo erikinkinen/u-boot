@@ -1,0 +1,89 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+#include <dt-bindings/phy/phy.h>
+#include <dt-bindings/clock/mediatek,mt6789-clk.h>
+#include <dt-bindings/reset/mediatek,mt6789-resets.h>
+
+/ {
+	compatible = "mediatek,mt6789";
+	#address-cells = <2>;
+	#size-cells = <2>;
+
+	topckgen: clock-controller@10000000 {
+		compatible = "mediatek,mt6789-topckgen";
+		reg = <0 0x10000000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	infracfg: clock-controller@10001000 {
+		compatible = "mediatek,mt6789-infracfg_ao";
+		reg = <0 0x10001000 0 0x1000>;
+		#clock-cells = <1>;
+		#reset-cells = <1>;
+	};
+
+	apmixed: clock-controller@1000c000 {
+		compatible = "mediatek,mt6789-apmixedsys";
+		reg = <0 0x1000c000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	ufs: ufs@11270000 {
+		compatible = "mediatek,mt6789-ufshci";
+		reg = <0 0x11270000 0 0x2300>;
+		clocks = <&infracfg CLK_IFRAO_UFS>,
+			 <&infracfg CLK_IFRAO_UFS_SAP_BCLK>,
+			 <&infracfg CLK_IFRAO_UNIPRO_TICK>,
+			 <&infracfg CLK_IFRAO_UNIPRO_SYSCLK>,
+			 <&infracfg CLK_IFRAO_UFS_AES>,
+			 <&topckgen CLK_TOP_AES_UFSFDE_SEL>,
+			 <&topckgen CLK_TOP_UFS_SEL>;
+		clock-names = "ufs", "ufs_mp", "unipro_tick", "unipro_sys",
+			      "ufs_aes", "ufsfde_ck", "ufs_ck";
+		resets = <&infracfg MT6789_INFRA_RST1_UFSHCI_SWRST>,
+			 <&infracfg MT6789_INFRA_RST2_UNIPRO_SWRST>,
+			 <&infracfg MT6789_INFRA_RST3_UFS_CRYPTO_SWRST>;
+		reset-names = "hci_rst", "unipro_rst", "crypto_rst";
+		status = "disabled";
+	};
+
+	clk26m: clock-26m {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <26000000>;
+	};
+
+	firmware {
+		psci {
+			compatible = "arm,psci-1.0";
+			method = "smc";
+		};
+	};
+
+	usbphy: t-phy@11f40000 {
+		compatible = "mediatek,mt6789-tphy", "mediatek,generic-tphy-v2";
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges = <0 0 0x11f40000 0x1000>;
+		status = "disabled";
+
+		usb2port: usb-phy@0 {
+			reg = <0 0x700>;
+			clocks = <&clk26m>;
+			clock-names = "ref";
+			#phy-cells = <1>;
+		};
+	};
+
+	usb: usb@11200000 {
+		compatible = "mediatek,mt6789-musb";
+		reg = <0 0x11200000 0 0x10000>;
+		phys = <&usb2port PHY_TYPE_USB2>;
+		phy-names = "usb";
+		status = "disabled";
+	};
+
+	watchdog@10007000 {
+		compatible = "mediatek,mt6589-wdt";
+		reg = <0 0x10007000 0 0x1000>;
+	};
+};
