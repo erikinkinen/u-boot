@@ -52,7 +52,7 @@ static int ufs_mtk_hce_enable_notify(struct ufs_hba *hba,
 			      REG_UFS_XOUFS_CTRL);
 
 		/* DDR_EN setting */
-		if (host->ip_ver >= IP_VER_MT6989) {
+		if (!host->legacy_ip_ver && host->ip_ver >= IP_VER_MT6989) {
 			ufshcd_rmwl(hba, UFS_MASK(0x7FFF, 8),
 				    0x453000, REG_UFS_MMIO_OPT_CTRL_0);
 		}
@@ -232,6 +232,8 @@ static void ufs_mtk_get_hw_ip_version(struct ufs_hba *hba)
 	}
 
 	host->ip_ver = hw_ip_ver;
+	host->legacy_ip_ver = hw_ip_ver == IP_LEGACY_VER_MT6893 ||
+			      hw_ip_ver == IP_LEGACY_VER_MT6781;
 
 	dev_info(hba->dev, "MediaTek UFS IP Version: 0x%x\n", hw_ip_ver);
 }
