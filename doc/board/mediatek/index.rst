@@ -11,3 +11,4 @@ Mediatek
    yggdrasil
    yggdrasilx
    mimameid
+   vidofnir

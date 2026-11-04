@@ -12,6 +12,20 @@ F:	include/configs/mt6763.h
 F:	drivers/clk/mediatek/clk-mt6763.c
 F:	include/dt-bindings/clock/mediatek,mt6763-clk.h
 
+MT6789 VOLLA PHONE X23
+M:	Erik Inkinen <erik.inkinen@erikinkinen.fi>
+S:	Maintained
+F:	arch/arm/dts/mt6789*
+F:	arch/arm/mach-mediatek/mt6789/
+F:	board/mediatek/mt6789/
+F:	configs/mt6789_vidofnir_defconfig
+F:	doc/board/mediatek/vidofnir.rst
+F:	include/configs/mt6789.h
+F:	drivers/clk/mediatek/clk-mt6789.c
+F:	drivers/reset/reset-mt6789.c
+F:	include/dt-bindings/clock/mediatek,mt6789-clk.h
+F:	include/dt-bindings/reset/mediatek,mt6789-resets.h
+
 MT8189/MT8371/MT8391 EVK
 M:	Macpaul Lin <macpaul.lin@mediatek.com>
 S:	Maintained

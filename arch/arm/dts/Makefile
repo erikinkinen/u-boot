@@ -1157,6 +1157,7 @@ dtb-$(CONFIG_TARGET_COREPRIMEVELTE) += pxa1908-samsung-coreprimevelte.dtb
 dtb-$(CONFIG_TARGET_MT6763) += mt6763-volla-yggdrasil.dtb \
 	mt6763-volla-yggdrasilx.dtb
 dtb-$(CONFIG_TARGET_MT6768) += mt6768-volla-mimameid.dtb
+dtb-$(CONFIG_TARGET_MT6789) += mt6789-volla-vidofnir.dtb
 
 include $(srctree)/scripts/Makefile.dts
 
