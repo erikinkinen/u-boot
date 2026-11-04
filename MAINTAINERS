@@ -1956,6 +1956,7 @@ F:	arch/arm/mach-mediatek/mt6878/init.c
 F:	arch/arm/mach-mediatek/mt6878/lk-display.c
 F:	drivers/clk/mediatek/clk-mt6763.c
 F:	drivers/clk/mediatek/clk-mt6768.c
+F:	drivers/reset/reset-mt6789.c
 F:	drivers/usb/musb-new/mediatek.c
 F:	include/configs/mt6763.h
 F:	include/configs/mt6768.h

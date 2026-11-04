@@ -163,6 +163,14 @@ config RESET_MEDIATEK
 	help
 	  Support for reset controller on MediaTek SoCs.
 
+config RESET_MT6789
+	bool "MT6789 infrastructure reset controller"
+	depends on DM_RESET && ARCH_MEDIATEK && TARGET_MT6789 && CLK
+	default y
+	help
+	  Support the set/clear reset banks in the MT6789 infrastructure
+	  controller, including the UFS host, UniPro and crypto resets.
+
 config RESET_MTMIPS
 	bool "Reset controller driver for MediaTek MIPS platform"
 	depends on DM_RESET && ARCH_MTMIPS
