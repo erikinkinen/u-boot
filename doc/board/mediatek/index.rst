@@ -12,3 +12,4 @@ Mediatek
    yggdrasilx
    mimameid
    vidofnir
+   mimir

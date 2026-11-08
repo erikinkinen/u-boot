@@ -1938,6 +1938,7 @@ F:	arch/arm/dts/mt6763-volla-yggdrasilx.dts
 F:	arch/arm/dts/mt6763.dtsi
 F:	arch/arm/dts/mt6768-volla-mimameid.dts
 F:	arch/arm/dts/mt6768.dtsi
+F:	arch/arm/dts/mt6789-volla-mimir.dts
 F:	arch/arm/dts/mt6789-volla-vidofnir.dts
 F:	arch/arm/dts/mt6789.dtsi
 F:	arch/arm/dts/mt6877.dtsi
@@ -1970,13 +1971,16 @@ F:	board/mediatek/mt6768/Makefile
 F:	board/mediatek/mt6768/mt6768.c
 F:	board/mediatek/mt6768/mt6768.env
 F:	board/mediatek/mt6789/Makefile
+F:	board/mediatek/mt6789/mimir.env
 F:	board/mediatek/mt6789/mt6789.c
 F:	board/mediatek/mt6789/vidofnir.env
 F:	configs/mt6763_yggdrasil_defconfig
 F:	configs/mt6763_yggdrasilx_defconfig
 F:	configs/mt6768_mimameid_defconfig
+F:	configs/mt6789_mimir_defconfig
 F:	configs/mt6789_vidofnir_defconfig
 F:	doc/board/mediatek/mimameid.rst
+F:	doc/board/mediatek/mimir.rst
 F:	doc/board/mediatek/vidofnir.rst
 F:	doc/board/mediatek/yggdrasil.rst
 F:	doc/board/mediatek/yggdrasilx.rst
