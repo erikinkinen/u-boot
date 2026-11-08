@@ -372,11 +372,15 @@ static int ufs_mtk_init(struct ufs_hba *hba)
 		goto err_phy_power_on;
 	}
 
-	ufs_mtk_setup_ref_clk(hba, true);
+	err = ufs_mtk_setup_ref_clk(hba, true);
+	if (err)
+		goto err_ref_clk;
 	ufs_mtk_get_hw_ip_version(hba);
 
 	return 0;
 
+err_ref_clk:
+	generic_phy_power_off(&priv->mphy);
 err_phy_power_on:
 	clk_disable_bulk(&priv->clks);
 err_clk_enable:
