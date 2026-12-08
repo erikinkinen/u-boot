@@ -142,27 +142,32 @@ SECTIONS
 	. = ALIGN(8);
 	__image_copy_end = .;
 
-	.rela.dyn ALIGN(8) : {
-		__rel_dyn_start = .;
-		*(.rela*)
-		__rel_dyn_end = .;
-		. = ALIGN(8);
-	}
-
-	_end = .;
-
 	/*
+	 * These sections occupy the same memory, but their lifetimes do
+	 * not overlap: U-Boot initializes .bss only after applying dynamic
+	 * relocations and therefore after it doesn't need .rela.dyn any more.
+	 *
 	 * arch/arm/lib/crt0_64.S assumes __bss_start - __bss_end % 8 == 0
 	 */
-	.bss ADDR(.rela.dyn) (OVERLAY) : {
-		__bss_start = .;
-		*(.bss*)
-		. = ALIGN(8);
-		__bss_end = .;
+	OVERLAY ALIGN(MAX(8, ALIGNOF(.bss))) : {
+		.rela.dyn {
+			__rel_dyn_start = .;
+			*(.rela*)
+			__rel_dyn_end = .;
+			. = ALIGN(8);
+			/* _end is the image end, which excludes .bss */
+			_end = .;
+		}
+		.bss {
+			__bss_start = .;
+			*(.bss*)
+			. = ALIGN(8);
+			__bss_end = .;
 #ifdef CONFIG_MMU_PGPROT
-		. = ALIGN(CONSTANT(COMMONPAGESIZE));
+			. = ALIGN(CONSTANT(COMMONPAGESIZE));
 #endif
-		__end_data = .;
+			__end_data = .;
+		}
 	}
 
 	/DISCARD/ : { *(.dynsym) }
