@@ -454,6 +454,7 @@ static int ufs_mtk_probe(struct udevice *dev)
 
 static const struct udevice_id ufs_mtk_ids[] = {
 	{ .compatible = "mediatek,mt6789-ufshci", .data = UFS_MTK_NEEDS_HOST_RESET },
+	{ .compatible = "mediatek,mt6877-ufshci" },
 	{ .compatible = "mediatek,mt6878-ufshci" },
 	{ .compatible = "mediatek,mt8183-ufshci" },
 	{ .compatible = "mediatek,mt8195-ufshci" },
