@@ -10,6 +10,7 @@
 #include <dm.h>
 #include <dm/device_compat.h>
 #include <generic-phy.h>
+#include <power/regulator.h>
 #include <ufs.h>
 #include <asm/gpio.h>
 #include <reset.h>
@@ -341,9 +342,27 @@ out:
 static int ufs_mtk_init(struct ufs_hba *hba)
 {
 	struct ufs_mtk_host *priv = dev_get_priv(hba->dev);
+	static const char * const supplies[] = {
+		"vcc-supply", "vccq2-supply",
+	};
+	struct udevice *supply;
+	int i;
 	int err;
 
 	priv->hba = hba;
+	for (i = 0; i < ARRAY_SIZE(supplies); i++) {
+		if (!dev_read_bool(hba->dev, supplies[i]))
+			continue;
+
+		err = device_get_supply_regulator(hba->dev, supplies[i],
+						  &supply);
+		if (err)
+			return err;
+
+		err = regulator_set_enable(supply, true);
+		if (err && err != -ENOSYS)
+			return err;
+	}
 
 	err = ufs_mtk_bind_mphy(hba);
 	if (err)
