@@ -5,6 +5,7 @@ obj-$(CONFIG_ARCH_MEDIATEK) += clk-mtk.o
 # SoC Drivers
 obj-$(CONFIG_TARGET_MT6763) += clk-mt6763.o
 obj-$(CONFIG_TARGET_MT6768) += clk-mt6768.o
+obj-$(CONFIG_TARGET_MT6877) += clk-mt6877.o
 obj-$(CONFIG_TARGET_MT6789) += clk-mt6789.o
 obj-$(CONFIG_TARGET_MT7623) += clk-mt7623.o
 obj-$(CONFIG_TARGET_MT7622) += clk-mt7622.o
