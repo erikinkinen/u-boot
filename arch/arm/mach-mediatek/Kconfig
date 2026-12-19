@@ -219,6 +219,14 @@ config MT6878_BL33_HANDOFF
 	  system. Refuse OS entry if a watchdog cannot be stopped. This applies
 	  to both direct BL33 entry and payloads loaded by LK.
 
+config MT6878_LK_DISPLAY_HANDOFF
+	bool "Stop the display overlay inherited from MT6878 LK"
+	depends on MT6878_BL33_HANDOFF
+	help
+	  Stop the OVL0_2L engine before the OS can reuse the framebuffer
+	  or reconfigure the display IOMMU. Enable this only when LK leaves
+	  the display power domain and overlay clocks on.
+
 config MT6763_LK_HANDOFF
 	bool "Quiesce inherited MT6763 LK resources before OS handoff"
 	depends on TARGET_MT6763
